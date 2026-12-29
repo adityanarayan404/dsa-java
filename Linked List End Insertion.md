@@ -24,9 +24,58 @@ x = 1, Output: 4 - > 5 - > 1Explanation: We can see that 1 is inserted at the en
 - **Expected Time Complexity:** O(n)
 - **Expected Auxiliary Space Complexity:** O(1)
 
-### Accepted Solutions (1)
+### Accepted Solutions (2)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-29 18:13:42
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+/*
+class Node{
+    int data;
+    Node next;
+
+    Node(int x){
+        data = x;
+        next = null;
+    }
+}
+*/
+// class Solution {
+//     public Node insertAtEnd(Node head, int x) {
+//         // code here
+//         Node newNode = new Node(x);
+        
+//         if(head == null){
+//             return newNode;
+//         }
+//         Node curr = head;
+        
+//         while(curr.next != null){
+//             curr = curr.next;
+//         }
+//         curr.next = newNode;
+        
+//         return head;
+//     }
+// }
+
+class Solution{
+    public Node insertAtEnd(Node head, int x){
+        if(head == null){
+            return new Node(x);
+        }
+        head.next = insertAtEnd(head.next, x);
+        return head;
+        
+    }
+}
+```
+
+#### Solution 2 (Java)
 
 - **Submitted:** 2026-12-29 18:08:53
 - **Status:** Correct
@@ -64,4 +113,4 @@ class Solution {
 }
 ```
 
-*Generated on: 12/29/2026, 6:09:03 PM*
+*Generated on: 12/29/2026, 6:13:57 PM*
